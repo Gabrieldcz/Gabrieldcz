@@ -146,7 +146,7 @@ def card_perfil(d, t):
     # Números
     numeros = [
         (d["contribuicoes"], "Contribuições", "no último ano"),
-        (d["commits_total"], "Commits", f"desde {d['desde']}"),
+        (d["commits_total"], "Commits públicos", f"desde {d['desde']}"),
         (d["repos"], "Repositórios", "públicos"),
         (d["releases"], "Releases", "publicadas"),
     ]
