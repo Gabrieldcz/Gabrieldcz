@@ -139,70 +139,70 @@ def moldura(t, largura, altura, titulo, conteudo):
 """
 
 
-def card_atividade(d, t):
-    largura, altura = 520, 230
-    numeros = [
-        ("Contribuições no último ano", d["contribuicoes"]),
-        (f"Commits desde {d['desde']}", d["commits_total"]),
-        ("Repositórios públicos", d["repos"]),
-        ("Releases publicadas", d["releases"]),
-    ]
+def card_perfil(d, t):
+    largura, altura = 860, 250
     partes = []
-    for i, (rotulo, valor) in enumerate(numeros):
-        col, lin = i % 2, i // 2
-        x, y = 24 + col * 120, 82 + lin * 62
-        partes.append(f'<text x="{x}" y="{y}" class="valor">{valor}</text>')
-        partes.append(f'<text x="{x}" y="{y + 18}" class="rotulo">{escape(rotulo.split(" ")[0])}</text>')
-        resto = " ".join(rotulo.split(" ")[1:])
-        partes.append(f'<text x="{x}" y="{y + 32}" class="mini">{escape(resto)}</text>')
 
-    gx, gy, gl, ga = 280, 60, 216, 120
+    # Números
+    numeros = [
+        (d["contribuicoes"], "Contribuições", "no último ano"),
+        (d["commits_total"], "Commits", f"desde {d['desde']}"),
+        (d["repos"], "Repositórios", "públicos"),
+        (d["releases"], "Releases", "publicadas"),
+    ]
+    for i, (valor, rotulo, detalhe) in enumerate(numeros):
+        x, y = 24 + (i % 2) * 120, 92 + (i // 2) * 72
+        partes.append(f'<text x="{x}" y="{y}" class="valor">{valor}</text>')
+        partes.append(f'<text x="{x}" y="{y + 20}" class="rotulo">{escape(rotulo)}</text>')
+        partes.append(f'<text x="{x}" y="{y + 34}" class="mini">{escape(detalhe)}</text>')
+
+    partes.append(f'<line x1="268" x2="268" y1="60" y2="{altura - 24}" stroke="{t["grade"]}"/>')
+
+    # Contribuições por mês
+    gx, gy, gl, ga = 292, 78, 280, 120
     maximo = max([v for _, v in d["serie"]] + [1])
     passo = gl / len(d["serie"])
-    lb = passo * 0.62
-    partes.append(f'<text x="{gx}" y="{gy - 8}" class="mini">Contribuições por mês</text>')
+    lb = passo * 0.6
+    partes.append(f'<text x="{gx}" y="64" class="rotulo">Contribuições por mês</text>')
     for k in range(4):
         yy = gy + ga * k / 3
         partes.append(f'<line x1="{gx}" x2="{gx + gl}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="{t["grade"]}"/>')
     for i, (mes, valor) in enumerate(d["serie"]):
         x = gx + i * passo + (passo - lb) / 2
-        h = max(2, ga * valor / maximo) if valor else 2
+        h = ga * valor / maximo if valor else 2
+        h = max(h, 2)
         cor = t["barra"] if valor else t["barra_vazia"]
-        atraso = i * 0.04
         partes.append(
-            f'<rect class="barra" style="animation-delay:{atraso:.2f}s" x="{x:.1f}" y="{gy + ga - h:.1f}" '
+            f'<rect class="barra" style="animation-delay:{i * 0.04:.2f}s" x="{x:.1f}" y="{gy + ga - h:.1f}" '
             f'width="{lb:.1f}" height="{h:.1f}" rx="2" fill="{cor}"><title>{mes}: {valor}</title></rect>')
-        partes.append(f'<text x="{x + lb / 2:.1f}" y="{gy + ga + 16}" class="mini" text-anchor="middle">{mes[0].upper()}</text>')
-    return moldura(t, largura, altura, "Atividade no GitHub", "\n".join(partes))
+        partes.append(f'<text x="{x + lb / 2:.1f}" y="{gy + ga + 18}" class="mini" text-anchor="middle">{mes}</text>')
 
+    partes.append(f'<line x1="596" x2="596" y1="60" y2="{altura - 24}" stroke="{t["grade"]}"/>')
 
-def card_linguagens(d, t):
-    largura, altura = 360, 230
+    # Linguagens
     total = sum(v for _, v in d["linguagens"]) or 1
-    top = d["linguagens"][:6]
+    top = d["linguagens"][:5]
     outros = total - sum(v for _, v in top)
     itens = [(n, v, d["cores"][n]) for n, v in top]
     if outros > 0:
         itens.append(("Outras", outros, "#8b949e"))
-
-    partes = []
-    x0, y0, lb = 24, 58, largura - 48
-    partes.append(f'<clipPath id="c"><rect x="{x0}" y="{y0}" width="{lb}" height="10" rx="5"/></clipPath>')
+    x0, y0, lb = 620, 78, largura - 620 - 24
+    partes.append(f'<text x="{x0}" y="64" class="rotulo">Linguagens</text>')
+    partes.append(f'<clipPath id="c"><rect x="{x0}" y="{y0}" width="{lb}" height="8" rx="4"/></clipPath>')
     partes.append('<g clip-path="url(#c)">')
     x = x0
     for nome, valor, cor in itens:
         w = lb * valor / total
-        partes.append(f'<rect x="{x:.1f}" y="{y0}" width="{w + 0.5:.1f}" height="10" fill="{cor}"/>')
+        partes.append(f'<rect x="{x:.1f}" y="{y0}" width="{w + 0.5:.1f}" height="8" fill="{cor}"/>')
         x += w
     partes.append("</g>")
     for i, (nome, valor, cor) in enumerate(itens):
-        col, lin = i % 2, i // 2
-        xx, yy = x0 + col * 160, y0 + 44 + lin * 34
-        pct = 100 * valor / total
-        partes.append(f'<circle cx="{xx + 5}" cy="{yy - 4}" r="5" fill="{cor}"/>')
-        partes.append(f'<text x="{xx + 16}" y="{yy}" font-size="13">{escape(nome)}</text>')
-        partes.append(f'<text x="{xx + 16}" y="{yy + 15}" class="mini">{pct:.1f}%</text>')
-    return moldura(t, largura, altura, "Linguagens mais usadas", "\n".join(partes))
+        yy = y0 + 34 + i * 24
+        partes.append(f'<circle cx="{x0 + 5}" cy="{yy - 4}" r="4.5" fill="{cor}"/>')
+        partes.append(f'<text x="{x0 + 16}" y="{yy}" font-size="13">{escape(nome)}</text>')
+        partes.append(f'<text x="{x0 + lb}" y="{yy}" class="rotulo" text-anchor="end">{100 * valor / total:.1f}%</text>')
+
+    return moldura(t, largura, altura, "Atividade no GitHub", "\n".join(partes))
 
 
 def main():
@@ -210,10 +210,8 @@ def main():
     os.makedirs(saida, exist_ok=True)
     d = coletar(usuario)
     for nome_tema, tema in TEMAS.items():
-        with open(os.path.join(saida, f"atividade-{nome_tema}.svg"), "w", encoding="utf-8") as f:
-            f.write(card_atividade(d, tema))
-        with open(os.path.join(saida, f"linguagens-{nome_tema}.svg"), "w", encoding="utf-8") as f:
-            f.write(card_linguagens(d, tema))
+        with open(os.path.join(saida, f"perfil-{nome_tema}.svg"), "w", encoding="utf-8") as f:
+            f.write(card_perfil(d, tema))
     print(json.dumps({k: v for k, v in d.items() if k not in ("cores",)}, ensure_ascii=False))
 
 

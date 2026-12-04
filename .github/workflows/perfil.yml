@@ -33,6 +33,9 @@ jobs:
             dist/contribuicoes-claro.svg?palette=github-light
             dist/contribuicoes-escuro.svg?palette=github-dark
 
+      - name: Manter a cobrinha dentro da grade
+        run: python .github/scripts/cortar_cobrinha.py dist/contribuicoes-claro.svg dist/contribuicoes-escuro.svg
+
       - name: Publicar na branch output
         run: |
           cd dist

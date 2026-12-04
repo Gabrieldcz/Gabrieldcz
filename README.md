@@ -32,12 +32,8 @@ Fora do trabalho, gosto de construir programas nativos em que desempenho importa
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/atividade-escuro.svg"/>
-    <img src="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/atividade-claro.svg" alt="Atividade no GitHub" height="230"/>
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/linguagens-escuro.svg"/>
-    <img src="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/linguagens-claro.svg" alt="Linguagens mais usadas" height="230"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/perfil-escuro.svg"/>
+    <img src="https://raw.githubusercontent.com/Gabrieldcz/Gabrieldcz/output/perfil-claro.svg" alt="Atividade no GitHub" width="100%"/>
   </picture>
 </p>
 
