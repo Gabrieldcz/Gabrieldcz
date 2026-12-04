@@ -212,7 +212,11 @@ def main():
     for nome_tema, tema in TEMAS.items():
         with open(os.path.join(saida, f"perfil-{nome_tema}.svg"), "w", encoding="utf-8") as f:
             f.write(card_perfil(d, tema))
-    print(json.dumps({k: v for k, v in d.items() if k not in ("cores",)}, ensure_ascii=False))
+    estado = json.dumps({k: v for k, v in d.items() if k != "cores"}, ensure_ascii=False, sort_keys=True)
+    # Usado pelo workflow para saber se algo mudou desde a última publicação.
+    with open(os.path.join(saida, "estado.json"), "w", encoding="utf-8") as f:
+        f.write(estado + "\n")
+    print(estado)
 
 
 if __name__ == "__main__":

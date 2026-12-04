@@ -1,14 +1,20 @@
 name: Atualizar perfil
 
+# Checa a cada 5 minutos se houve commit novo (em qualquer repositório, inclusive privado)
+# e só gera e publica as imagens quando os números mudaram.
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
   contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: false
 
 jobs:
   gerar:
@@ -25,7 +31,23 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/gerar_cards.py ${{ github.repository_owner }} dist
 
+      - name: Ver se algo mudou
+        id: mudou
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git fetch -q --depth=1 origin output 2>/dev/null \
+             && git show FETCH_HEAD:estado.json > anterior.json 2>/dev/null \
+             && cmp -s anterior.json dist/estado.json; then
+            echo "Nada novo desde a última publicação."
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Gráfico de contribuições animado
+        if: steps.mudou.outputs.publicar == 'sim'
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -34,11 +56,13 @@ jobs:
             dist/contribuicoes-escuro.svg?palette=github-dark
 
       - name: Manter a cobrinha dentro da grade
+        if: steps.mudou.outputs.publicar == 'sim'
         run: |
           sudo chown -R "$(id -u):$(id -g)" dist
           python .github/scripts/cortar_cobrinha.py dist/contribuicoes-claro.svg dist/contribuicoes-escuro.svg
 
       - name: Publicar na branch output
+        if: steps.mudou.outputs.publicar == 'sim'
         run: |
           cd dist
           git init -q -b output
