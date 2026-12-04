@@ -11,6 +11,10 @@
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 </p>
 
+<p align="center">
+  <a href="https://www.linkedin.com/in/gabriel-david-ferreira-de-freitas-a0b3b9342/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+</p>
+
 ### Sobre mim
 * 🎓 Graduando em Análise e Desenvolvimento de Sistemas (IFPB)
 * 💼 Desenvolvedor na LUZ
