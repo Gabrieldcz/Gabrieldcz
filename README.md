@@ -16,7 +16,7 @@
 
 Trabalho com desenvolvimento de software na LUZ, em soluções para o mercado de consultoria, e curso Análise e Desenvolvimento de Sistemas no IFPB.
 
-Fora do trabalho, gosto de construir programas nativos em que desempenho importa: voz e vídeo em tempo real, ferramentas para Windows, jogos e mods. Prefiro medir antes e depois de cada mudança a confiar em achismo.
+Fora do trabalho, gosto de construir programas nativos em que desempenho importa: voz e vídeo em tempo real, ferramentas para Windows, jogos e mods.
 
 ## Projetos
 
