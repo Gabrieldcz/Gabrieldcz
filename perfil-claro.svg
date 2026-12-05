@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" role="img" aria-label="Atividade no GitHub">
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .titulo { font-size: 15px; font-weight: 600; }
+  .rotulo { font-size: 12px; fill: #59636e; }
+  .valor { font-size: 22px; font-weight: 600; }
+  .mini { font-size: 10px; fill: #59636e; }
+  .barra { animation: sobe .8s ease-out both; transform-box: fill-box; transform-origin: bottom; }
+  @keyframes sobe { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+</style>
+<rect x="0.5" y="0.5" width="859" height="249" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="36" class="titulo">Atividade no GitHub</text>
+<text x="24" y="92" class="valor">164</text>
+<text x="24" y="112" class="rotulo">Contribuições</text>
+<text x="24" y="126" class="mini">no último ano</text>
+<text x="144" y="92" class="valor">74</text>
+<text x="144" y="112" class="rotulo">Commits públicos</text>
+<text x="144" y="126" class="mini">desde 2024</text>
+<text x="24" y="164" class="valor">9</text>
+<text x="24" y="184" class="rotulo">Repositórios</text>
+<text x="24" y="198" class="mini">públicos</text>
+<text x="144" y="164" class="valor">7</text>
+<text x="144" y="184" class="rotulo">Releases</text>
+<text x="144" y="198" class="mini">publicadas</text>
+<line x1="268" x2="268" y1="60" y2="226" stroke="#eaeef2"/>
+<text x="292" y="64" class="rotulo">Contribuições por mês</text>
+<line x1="292" x2="572" y1="78.0" y2="78.0" stroke="#eaeef2"/>
+<line x1="292" x2="572" y1="118.0" y2="118.0" stroke="#eaeef2"/>
+<line x1="292" x2="572" y1="158.0" y2="158.0" stroke="#eaeef2"/>
+<line x1="292" x2="572" y1="198.0" y2="198.0" stroke="#eaeef2"/>
+<rect class="barra" style="animation-delay:0.00s" x="296.7" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>jan: 0</title></rect>
+<text x="303.7" y="216" class="mini" text-anchor="middle">jan</text>
+<rect class="barra" style="animation-delay:0.04s" x="320.0" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>fev: 0</title></rect>
+<text x="327.0" y="216" class="mini" text-anchor="middle">fev</text>
+<rect class="barra" style="animation-delay:0.08s" x="343.3" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>mar: 0</title></rect>
+<text x="350.3" y="216" class="mini" text-anchor="middle">mar</text>
+<rect class="barra" style="animation-delay:0.12s" x="366.7" y="183.5" width="14.0" height="14.5" rx="2" fill="#2da44e"><title>abr: 7</title></rect>
+<text x="373.7" y="216" class="mini" text-anchor="middle">abr</text>
+<rect class="barra" style="animation-delay:0.16s" x="390.0" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>mai: 0</title></rect>
+<text x="397.0" y="216" class="mini" text-anchor="middle">mai</text>
+<rect class="barra" style="animation-delay:0.20s" x="413.3" y="185.6" width="14.0" height="12.4" rx="2" fill="#2da44e"><title>jun: 6</title></rect>
+<text x="420.3" y="216" class="mini" text-anchor="middle">jun</text>
+<rect class="barra" style="animation-delay:0.24s" x="436.7" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>jul: 0</title></rect>
+<text x="443.7" y="216" class="mini" text-anchor="middle">jul</text>
+<rect class="barra" style="animation-delay:0.28s" x="460.0" y="189.7" width="14.0" height="8.3" rx="2" fill="#2da44e"><title>ago: 4</title></rect>
+<text x="467.0" y="216" class="mini" text-anchor="middle">ago</text>
+<rect class="barra" style="animation-delay:0.32s" x="483.3" y="196.0" width="14.0" height="2.0" rx="2" fill="#ebedf0"><title>set: 0</title></rect>
+<text x="490.3" y="216" class="mini" text-anchor="middle">set</text>
+<rect class="barra" style="animation-delay:0.36s" x="506.7" y="109.0" width="14.0" height="89.0" rx="2" fill="#2da44e"><title>out: 43</title></rect>
+<text x="513.7" y="216" class="mini" text-anchor="middle">out</text>
+<rect class="barra" style="animation-delay:0.40s" x="530.0" y="102.8" width="14.0" height="95.2" rx="2" fill="#2da44e"><title>nov: 46</title></rect>
+<text x="537.0" y="216" class="mini" text-anchor="middle">nov</text>
+<rect class="barra" style="animation-delay:0.44s" x="553.3" y="78.0" width="14.0" height="120.0" rx="2" fill="#2da44e"><title>dez: 58</title></rect>
+<text x="560.3" y="216" class="mini" text-anchor="middle">dez</text>
+<line x1="596" x2="596" y1="60" y2="226" stroke="#eaeef2"/>
+<text x="620" y="64" class="rotulo">Linguagens</text>
+<clipPath id="c"><rect x="620" y="78" width="216" height="8" rx="4"/></clipPath>
+<g clip-path="url(#c)">
+<rect x="620.0" y="78" width="125.2" height="8" fill="#f34b7d"/>
+<rect x="744.7" y="78" width="88.6" height="8" fill="#b07219"/>
+<rect x="832.7" y="78" width="2.5" height="8" fill="#7355dd"/>
+<rect x="834.7" y="78" width="1.3" height="8" fill="#3572A5"/>
+<rect x="835.5" y="78" width="1.0" height="8" fill="#012456"/>
+</g>
+<circle cx="625" cy="108" r="4.5" fill="#f34b7d"/>
+<text x="636" y="112" font-size="13">C++</text>
+<text x="836" y="112" class="rotulo" text-anchor="end">57.7%</text>
+<circle cx="625" cy="132" r="4.5" fill="#b07219"/>
+<text x="636" y="136" font-size="13">Java</text>
+<text x="836" y="136" class="rotulo" text-anchor="end">40.8%</text>
+<circle cx="625" cy="156" r="4.5" fill="#7355dd"/>
+<text x="636" y="160" font-size="13">C#</text>
+<text x="836" y="160" class="rotulo" text-anchor="end">0.9%</text>
+<circle cx="625" cy="180" r="4.5" fill="#3572A5"/>
+<text x="636" y="184" font-size="13">Python</text>
+<text x="836" y="184" class="rotulo" text-anchor="end">0.4%</text>
+<circle cx="625" cy="204" r="4.5" fill="#012456"/>
+<text x="636" y="208" font-size="13">PowerShell</text>
+<text x="836" y="208" class="rotulo" text-anchor="end">0.2%</text>
+</svg>
